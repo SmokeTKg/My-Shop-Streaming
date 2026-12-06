@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VivaStore — Streaming Premium</title>
+    <!-- SEO y vista previa profesional -->
+  <meta name="description" content="Compra suscripciones de streaming como Netflix, Spotify, Disney+, HBO Max, Prime Video, Paramount+ y ViX al mejor precio. Tienda oficial VivaStore.">
+  <meta name="keywords" content="VivaStore, streaming, Netflix, Spotify, Disney+, HBO Max, Prime Video, Paramount+, ViX, cuentas premium, suscripciones, planes baratos">
+  <meta name="author" content="VivaStore">
+
+  <!-- Open Graph (Facebook / WhatsApp / Instagram) -->
+  <meta property="og:title" content="VivaStore — Streaming Premium al Mejor Precio">
+  <meta property="og:description" content="Netflix, Disney+, Spotify, HBO Max, Prime Video y más. Compra cuentas premium al mejor precio en VivaStore.">
+  <meta property="og:image" content="./img/netflix.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smoketkg.github.io/My-Shop-Streaming/">
+
+  <!-- Twitter / X vista previa -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VivaStore — Streaming Premium al Mejor Precio">
+  <meta name="twitter:description" content="Netflix, Disney+, Spotify, HBO Max y más en un solo lugar.">
+  <meta name="twitter:image" content="./img/netflix.jpg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <!-- Librería AOS (para animaciones al hacer scroll) -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<link rel="icon" type="image/x-icon" href="img/favicon.ico">
+<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" sizes="180x180" href="img/favicon.ico">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E5WNSFNCVF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E5WNSFNCVF');
+</script>
+</head>
+<body>
+  <!-- Loader animado con logo -->
+<div id="loader">
+  <img src="img/favicon.ico" alt="VivaStore logo" class="logo-loader">
+</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">Viva<span>Store</span></a>
+    <!-- Menú hamburguesa -->
+<button id="menu-toggle" class="icon-btn" aria-label="Abrir menú">☰</button>
+<nav class="nav" id="main-nav">
+  <a href="#productos">Productos</a>
+  <a href="#reseñas">Reseñas</a>
+  <a href="contacto.html">Contacto</a>
+</nav>
+
+<button id="btn-cart" class="icon-btn" aria-label="Abrir carrito">
+  🛒<span id="cart-badge" class="badge">0</span>
+</button>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Suscripciones de Streaming al mejor precio</h1>
+        <p>Netflix, Spotify, Disney+, HBO Max, Prime Video, Paramount+, ViX y más.</p>
+        <a class="btn btn-primary" href="#productos">Explorar productos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Productos -->
+  <section id="productos" class="productos-section">
+    <div class="container">
+      <h2>Elige tu plan</h2>
+      <div id="products-grid" class="products-grid"><!-- render JS --></div>
+    </div>
+  </section>
+
+  <!-- Opiniones -->
+  <section id="reseñas" class="reviews-section">
+    <div class="container">
+      <h2>Opiniones de usuarios</h2>
+
+      <div class="section-wrap narrow review-shell">
+        <aside class="review-left">
+          <div class="rating-summary" id="rating-summary"></div>
+          <div class="rating-distribution" id="rating-distribution"></div>
+        </aside>
+
+        <div class="review-right">
+          <form id="review-form" class="card-flat review-form">
+            <h3 class="mini-title">Comparte tu experiencia</h3>
+
+            <div class="form-row">
+              <div class="field">
+                <label class="lbl">Nombre (opcional)</label>
+                <input id="r-name" type="text" placeholder="Tu nombre (opcional)">
+              </div>
+              <div class="field">
+                <label class="lbl">Calificación</label>
+                <div class="stars-wrap">
+                  <div id="stars" class="stars" aria-label="Calificación de 1 a 5">
+                    <span data-val="1">★</span><span data-val="2">★</span>
+                    <span data-val="3">★</span><span data-val="4">★</span>
+                    <span data-val="5">★</span>
+                  </div>
+                  <small id="r-help" class="muted">Sin calificación</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="lbl">Comentario</label>
+              <textarea id="r-text" rows="4" maxlength="400" placeholder="Escribe una reseña útil para otros usuarios…" required></textarea>
+              <div class="form-hint">
+                <small class="muted" id="r-count">0/400</small>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enviar reseña</button>
+            </div>
+          </form>
+
+          <div id="reviews-list" class="reviews-list"><!-- render JS --></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Carrito -->
+<aside id="cart-panel" class="cart-panel" aria-hidden="true">
+  <div class="cart-header">
+    <h3>Tu carrito</h3><button id="close-cart" class="icon-x" aria-label="Cerrar">✕</button>
+  </div>
+  <div id="cart-items" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><strong id="cart-total">—</strong></div>
+    <div class="cart-actions">
+      <button id="clear-cart" class="btn btn-ghost">Vaciar carrito</button>
+      <button id="checkout" class="btn btn-primary">Realizar compra</button>
+    </div>
+  </div>
+</aside>
+<div id="overlay" class="overlay" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- Footer (3 enlaces, centrado) -->
+<footer class="site-footer">
+  <div class="container footer-nav">
+    <ul class="footer-links">
+      <li><a href="sobre.html">Sobre nosotros</a></li>
+      <li><a href="contacto.html">Contáctanos</a></li>
+      <li><a href="politica.html">Política de Privacidad</a></li>
+    </ul>
+  </div>
+
+  <div class="container footer-legal">
+    <p class="muted">
+      Puedes darte de baja en cualquier momento. Visita el apartado
+      <a href="politica.html">Política de Privacidad</a> para más información.
+    </p>
+    <p>© 2025 VivaStore. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>
